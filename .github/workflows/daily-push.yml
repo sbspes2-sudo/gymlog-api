@@ -1,0 +1,14 @@
+name: daily-push
+on:
+  schedule:
+    - cron: '30 13 * * *'   # 19:00 IST
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger daily push (wakes the server if asleep)
+        run: |
+          curl -sS -m 150 --retry 5 --retry-delay 20 --retry-all-errors -X POST \
+            -H "x-cron-token: ${{ secrets.CRON_TOKEN }}" \
+            https://gymlog-api-4t4i.onrender.com/api/cron/daily
