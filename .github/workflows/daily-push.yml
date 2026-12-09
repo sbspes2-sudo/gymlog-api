@@ -1,7 +1,11 @@
 name: daily-push
 on:
   schedule:
-    - cron: '30 13 * * *'   # 19:00 IST
+    # 19:00 IST plus later retries; the server claims the date atomically so only one of these can send
+    - cron: '30 13 * * *'
+    - cron: '0 14 * * *'
+    - cron: '30 14 * * *'
+    - cron: '0 15 * * *'
   workflow_dispatch:
 jobs:
   run:
